@@ -813,6 +813,10 @@ UInt8 getDanaMode(Coord width, Coord height)
 	return 0;
 }
 
+static UInt16 getCurrentViewModeItemsCount(UInt8 currentMode) {
+	return currentMode == GRID_MODE_ITEMS? TOTAL_ITEM_COUNT_ZERO_BASED : TOTAL_POKE_COUNT_ZERO_BASED;
+}
+
 void InnerIterate(WChar c)
 {
 	SharedVariables *sharedVars = (SharedVariables*)globalsSlotVal(GLOBALS_SLOT_SHARED_VARS);
@@ -830,9 +834,9 @@ void InnerIterate(WChar c)
 
 	if (selected == 0)
 	{
-		selected = TOTAL_ITEM_COUNT_ZERO_BASED;
+		selected =  getCurrentViewModeItemsCount(sharedVars->gridView.mode);
 	}
-	else if (selected > TOTAL_ITEM_COUNT_ZERO_BASED)
+	else if (selected > getCurrentViewModeItemsCount(sharedVars->gridView.mode))
 	{
 		selected = 1;
 	}
