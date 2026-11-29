@@ -366,11 +366,13 @@ static void RecoverPokemonSelection(void)
 		return;
 	}
 
-	if (sharedVars->selectedPkmnLstIndex == noListSelection || !prefs->shouldRememberSearch)
-	MemPtrFree(prefs);
-	return;
+	if (sharedVars->selectedPkmnLstIndex == noListSelection || !prefs->shouldRememberSearch) {
+		MemPtrFree(prefs);
+		return;
+	}
 	
 	LstSetSelection(GetObjectPtr(MainSearchList), sharedVars->selectedPkmnLstIndex);
+	MemPtrFree(prefs);
 }
 
 static void ScrollSearchList(WChar c)
