@@ -169,7 +169,6 @@ static void InitPreferences(void)
 	Boolean foundPrefs, initializePrefs;
 	struct PalmkedexPrefs *prefs;
 	UInt16 latestPrefSize;
-	DmOpenRef iconDBRef;
 
 	latestPrefSize = sizeof(struct PalmkedexPrefs);
 
@@ -177,6 +176,7 @@ static void InitPreferences(void)
 	if (!prefs)
 	{
 		SysFatalAlert("Failed to allocate memory to store preferences!");
+		return;
 	}
 	MemSet(prefs, latestPrefSize, 0);
 
@@ -195,17 +195,16 @@ static void InitPreferences(void)
 		// in that case, we check if the user has the icon pack installed
 		// by trying to open the icon database, if it succeed, then the user
 		// has is installed, thus, make it default.
-		iconDBRef = DmOpenDatabaseByTypeCreator(ICON_RESOURCE_DB, appFileCreator, dmModeReadOnly);
-		prefs->mainFormFormat = iconDBRef? 1 : 0;
+		struct DrawState *ds = NULL;
+		ds = pokeImgDecodeOnly(1, PokeImgIcon, 0);
+		prefs->mainFormFormat = ds? 1 : 0;
+		imgDrawStateFree(ds);
+		pokeImgMgrCleanup();
 
 		prefs->mainUnderGraffitiType = 0;
 		prefs->prefsVersion = latestPrefVersion;
 		prefs->shouldRememberSearch = 1;
-
 		prefs->adventureMode = FrmAlert(AdventureModeAlert);
-
-		if (iconDBRef)
-			DmCloseDatabase(iconDBRef);
 
 		PrefSetAppPreferencesV10(appFileCreator, appPrefVersionNum, prefs, latestPrefSize);
 	}

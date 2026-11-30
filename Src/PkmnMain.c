@@ -166,19 +166,6 @@ static void DrawPkmnSprite(UInt16 selectedPkmnId)
 
 #ifdef SCREEN_RESIZE_SUPPORT
 
-// static void FreeDescriptionField(void)
-// {
-// 	FieldType *fld = GetObjectPtr(PkmnMainDescriptionField);
-// 	Char *ptr = FldGetTextPtr(fld);
-//
-// 	FldSetTextPtr(fld, (char*)noDexEntryString);
-//
-// 	if (ptr && ptr != (char*)noDexEntryString){
-// 		MemPtrFree(ptr);
-// 	}
-//
-// }
-
 static Boolean isHanderaCollapsed(Coord width, Coord height)
 {
 	return (height == width) && (height == 240);

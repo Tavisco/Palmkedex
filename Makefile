@@ -120,7 +120,7 @@ BINS-riscv		=	$(addprefix rscv,$(addsuffix .riscv.bin,$(NATIVE_PIECES)))
 BINS-x86		=	$(addprefix x86_,$(addsuffix .x86.$(X86BINSUFFIX),$(NATIVE_PIECES)))
 HFILES			=	$(wildcard Src/*.h)
 
-all: $(TARGET).prc $(TARGETSPRITES)-hres-4bpp.prc $(TARGETSPRITES)-hres-16bpp.prc $(TARGETSPRITES)-mres-1bpp.prc $(TARGETSPRITES)-mres-2bpp.prc $(TARGETSPRITES)-mres-4bpp.prc $(TARGETSPRITES)-mres-16bpp.prc $(TARGETSPRITES)-lres-1bpp.prc $(TARGETSPRITES)-lres-2bpp.prc $(TARGETSPRITES)-lres-4bpp.prc $(TARGETSPRITES)-lres-16bpp.prc $(TARGETSPRITES)-3x-colors.prc $(TARGETSPRITES)-3x-grayscale.prc $(TARGETICONS)-lres-16bpp.prc $(TARGETICONS)-lres-4bpp.prc $(TARGETICONS)-lres-2bpp.prc $(TARGETICONS)-lres-1bpp.prc $(TARGETICONS)-mres-16bpp.prc $(TARGETICONS)-mres-4bpp.prc $(TARGETICONS)-mres-2bpp.prc $(TARGETICONS)-mres-1bpp.prc $(TARGETICONS)-hres-16bpp.prc $(TARGETICONS)-hres-4bpp.prc $(TARGETICONS)-3x-colors.prc $(TARGETICONS)-3x-grayscale.prc $(TARGETITEMS)-1bpp.prc $(TARGETITEMS)-2bpp.prc $(TARGETITEMS)-4bpp.prc $(TARGETITEMS)-16bpp.prc
+all: $(TARGET).prc $(TARGETSPRITES)-hres-4bpp.prc $(TARGETSPRITES)-hres-16bpp.prc $(TARGETSPRITES)-mres-1bpp.prc $(TARGETSPRITES)-mres-2bpp.prc $(TARGETSPRITES)-mres-4bpp.prc $(TARGETSPRITES)-mres-16bpp.prc $(TARGETSPRITES)-lres-1bpp.prc $(TARGETSPRITES)-lres-2bpp.prc $(TARGETSPRITES)-lres-4bpp.prc $(TARGETSPRITES)-lres-16bpp.prc $(TARGETSPRITES)-3x-16bpp.prc $(TARGETSPRITES)-3x-4bpp.prc $(TARGETICONS)-lres-16bpp.prc $(TARGETICONS)-lres-4bpp.prc $(TARGETICONS)-lres-2bpp.prc $(TARGETICONS)-lres-1bpp.prc $(TARGETICONS)-mres-16bpp.prc $(TARGETICONS)-mres-4bpp.prc $(TARGETICONS)-mres-2bpp.prc $(TARGETICONS)-mres-1bpp.prc $(TARGETICONS)-hres-16bpp.prc $(TARGETICONS)-hres-4bpp.prc $(TARGETICONS)-3x-16bpp.prc $(TARGETICONS)-3x-4bpp.prc $(TARGETITEMS)-1bpp.prc $(TARGETITEMS)-2bpp.prc $(TARGETITEMS)-4bpp.prc $(TARGETITEMS)-16bpp.prc
 
 
 $(TARGET).prc: code0001.68k.bin $(BINS-arm) $(BINS-mips) $(BINS-riscv) $(BINS-x86) $(RCP).real.rcp
@@ -244,11 +244,11 @@ $(TARGETSPRITES)-lres-4bpp.prc:
 $(TARGETSPRITES)-lres-16bpp.prc:
 	$(PILRC) -ro -o $(TARGETSPRITES)-lres-16bpp.prc -creator $(CREATOR) -type $(SPRITETYPE) -name $(TARGETSPRITES) Rsc/sprites_lres_16bpp.rcp
 
-$(TARGETSPRITES)-3x-colors.prc:
-	$(PILRC) -ro -o $(TARGETSPRITES)-3x-colors.prc -creator $(CREATOR) -type $(SPRITETYPE) -name $(TARGETSPRITES) Rsc/sprites_3x_colors.rcp
+$(TARGETSPRITES)-3x-16bpp.prc:
+	$(PILRC) -ro -o $(TARGETSPRITES)-3x-16bpp.prc -creator $(CREATOR) -type $(SPRITETYPE) -name $(TARGETSPRITES) Rsc/sprites_3x_colors.rcp
 
-$(TARGETSPRITES)-3x-grayscale.prc:
-	$(PILRC) -ro -o $(TARGETSPRITES)-3x-grayscale.prc -creator $(CREATOR) -type $(SPRITETYPE) -name $(TARGETSPRITES) Rsc/sprites_3x_grayscale.rcp
+$(TARGETSPRITES)-3x-4bpp.prc:
+	$(PILRC) -ro -o $(TARGETSPRITES)-3x-4bpp.prc -creator $(CREATOR) -type $(SPRITETYPE) -name $(TARGETSPRITES) Rsc/sprites_3x_grayscale.rcp
 
 $(TARGETICONS)-lres-16bpp.prc:
 	$(PILRC) -ro -o $(TARGETICONS)-lres-16bpp.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_lres_16bpp.rcp
@@ -280,11 +280,11 @@ $(TARGETICONS)-hres-16bpp.prc:
 $(TARGETICONS)-hres-4bpp.prc:
 	$(PILRC) -ro -o $(TARGETICONS)-hres-4bpp.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_hres_4bpp.rcp
 
-$(TARGETICONS)-3x-colors.prc:
-	$(PILRC) -ro -o $(TARGETICONS)-3x-colors.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_3x_colors.rcp
+$(TARGETICONS)-3x-16bpp.prc:
+	$(PILRC) -ro -o $(TARGETICONS)-3x-16bpp.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_3x_colors.rcp
 
-$(TARGETICONS)-3x-grayscale.prc:
-	$(PILRC) -ro -o $(TARGETICONS)-3x-grayscale.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_3x_grayscale.rcp
+$(TARGETICONS)-3x-4bpp.prc:
+	$(PILRC) -ro -o $(TARGETICONS)-3x-4bpp.prc -creator $(CREATOR) -type $(ICONTYPE) -name $(TARGETICONS) Rsc/icons_3x_grayscale.rcp
 
 $(TARGETITEMS)-1bpp.prc:
 	$(PILRC) -ro -o $(TARGETITEMS)-1bpp.prc -creator $(CREATOR) -type $(ITEMTYPE) -name $(TARGETITEMS) Rsc/items_lres_1bpp.rcp
