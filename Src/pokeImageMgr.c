@@ -127,21 +127,29 @@ static void pokeImgPrvSourceRefresh(struct ImageSource *src)
 	struct PokeImgMgrGlobals *g = getGlobals();
 
 	if (src->typ == ImageSourceTypeNotYetSet) {
-
+#ifdef VFS_DATA_SUPPORT
 		const char *fileName;
+#endif
+
 		UInt32 dbType;
 
 		switch (src->sz) {
 			case PokeImgIcon:
 				dbType = ICON_RESOURCE_DB;
 				src->resType = ICON_RESOURCE_TYPE;
+#ifdef VFS_DATA_SUPPORT
 				fileName = "IconPack";
+#endif
+
 				break;
 
 			case PokeImgSprite:
 				dbType = SPRITE_RESOURCE_DB;
 				src->resType = SPRITE_RESOURCE_TYPE;
+#ifdef VFS_DATA_SUPPORT
 				fileName = "SpritePack";
+#endif
+
 				break;
 
 			default:

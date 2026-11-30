@@ -484,8 +484,9 @@ static int imgDecodeCall(struct DrawState *ds, const void *data, uint32_t dataSz
 
 		ret = aciDecode(ds, data, dataSz, imgDrawHdrCbk);
 	}
-
+#ifdef ARM_PROCESSOR_SUPPORT
 decoded:
+#endif
 	//repack unless image is direct color
 	if (ret >= 0) {
 		if (ds->isDirectColor16bppNative) {
